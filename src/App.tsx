@@ -244,11 +244,23 @@ export function App() {
       ref={appRef}
       className="relative isolate min-h-[100dvh] selection:bg-accent selection:text-ink-on-dark"
     >
-      {/* Official ReactBits Dark Lime GradientASCII WebGL Background at z-0 (auto-pauses when CV modal is open for zero lag) */}
-      <AuroraGridBackground isPaused={isBgPaused || isAnyModalOpen} />
+      {/* Official ReactBits Dark Lime GradientASCII WebGL Background at z-0 (auto-pauses and blurs when any modal window is open) */}
+      <AuroraGridBackground
+        isPaused={isBgPaused || isAnyModalOpen}
+        isBlurred={isAnyModalOpen}
+      />
 
-      {/* Foreground Content Layer at relative z-10 above GradientASCII */}
-      <div className="relative z-10">
+      {/* Foreground Content Layer at relative z-10 above GradientASCII (blurs smoothly when any modal window is open) */}
+      <div
+        aria-hidden={isAnyModalOpen || undefined}
+        style={{
+          filter: isAnyModalOpen ? 'blur(12px) brightness(0.68)' : 'none',
+          transition: 'filter 460ms var(--ease-blur-slow), opacity 460ms var(--ease-blur-slow)',
+        }}
+        className={`relative z-10 ${
+          isAnyModalOpen ? 'pointer-events-none select-none opacity-55' : 'opacity-100'
+        }`}
+      >
         <Navbar
           onOpenCvModal={() => setIsCvModalOpen(true)}
           isBgPaused={isBgPaused}

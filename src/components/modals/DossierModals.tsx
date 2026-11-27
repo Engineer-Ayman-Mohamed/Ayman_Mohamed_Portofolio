@@ -44,9 +44,14 @@ export function ProjectDossierModal({ project, onClose }: ProjectDossierModalPro
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
-      onClick={onClose}
-      className="modal-backdrop-enter frosted-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
     >
+      {/* Translucent Blurry Glass Backdrop */}
+      <div
+        onClick={onClose}
+        className="modal-backdrop-enter frosted-modal-backdrop fixed inset-0"
+        aria-hidden="true"
+      />
       <div
         onClick={(e) => e.stopPropagation()}
         className="modal-panel frosted-modal-window relative z-10 flex max-h-[86dvh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl"
@@ -175,9 +180,14 @@ export function CvDossierModal({ isOpen, onClose }: CvDossierModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="cv-dossier-title"
-      onClick={onClose}
-      className="modal-backdrop-enter frosted-modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6"
     >
+      {/* Translucent Blurry Glass Backdrop */}
+      <div
+        onClick={onClose}
+        className="modal-backdrop-enter frosted-modal-backdrop fixed inset-0"
+        aria-hidden="true"
+      />
       <div
         onClick={(e) => e.stopPropagation()}
         className="modal-panel frosted-modal-window relative z-10 flex max-h-[88dvh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl"

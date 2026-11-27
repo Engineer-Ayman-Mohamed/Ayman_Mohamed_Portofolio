@@ -3,6 +3,7 @@ import GradientASCII from './GradientASCII';
 
 interface AuroraGridBackgroundProps {
   isPaused?: boolean;
+  isBlurred?: boolean;
 }
 
 const DARK_LIME_ASCII_COLORS = [
@@ -15,16 +16,23 @@ const DARK_LIME_ASCII_COLORS = [
 /**
  * Official ReactBits GradientASCII WebGL Background:
  * - Restored to the previous Dark Lime color palette (#244a0c, #84cc16, #4d7c0f, #a3e635)
- * - Unblurred crisp ASCII glyphs
+ * - Unblurred crisp ASCII glyphs during normal browsing; smoothly blurs when any modal window opens
  * - Automatically pauses when CV/Project modal is open or during active scroll for 0% lag.
  */
-export function AuroraGridBackground({ isPaused = false }: AuroraGridBackgroundProps) {
+export function AuroraGridBackground({
+  isPaused = false,
+  isBlurred = false,
+}: AuroraGridBackgroundProps) {
   return (
     <div
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       style={{
         background:
           'linear-gradient(180deg, #0b1605 0%, #091204 40%, #020501 72%, #000000 100%)',
+        filter: isBlurred ? 'blur(14px) brightness(0.75)' : 'none',
+        transform: isBlurred ? 'scale(1.03)' : 'none',
+        transition:
+          'filter 460ms var(--ease-blur-slow), transform 460ms var(--ease-blur-slow)',
       }}
       aria-hidden="true"
     >
