@@ -23,7 +23,8 @@ export function AuroraGridBackground({ isPaused = false }: AuroraGridBackgroundP
     <div
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
       style={{
-        background: 'linear-gradient(180deg, #0b1605 0%, #122309 55%, #0c1806 100%)',
+        background:
+          'linear-gradient(180deg, #0b1605 0%, #091204 40%, #020501 72%, #000000 100%)',
       }}
       aria-hidden="true"
     >
@@ -52,12 +53,12 @@ export function AuroraGridBackground({ isPaused = false }: AuroraGridBackgroundP
         dpr={0.65}
       />
 
-      {/* Subtle contrast vignette (no blur on background!) */}
+      {/* Top-to-bottom gradient fading smoothly into deep black from the bottom */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 35%, rgba(10, 21, 6, 0.28) 0%, rgba(9, 19, 5, 0.56) 100%)',
+            'linear-gradient(180deg, rgba(8, 17, 4, 0.12) 0%, rgba(4, 9, 2, 0.48) 44%, rgba(1, 2, 0, 0.86) 74%, #000000 100%)',
         }}
       />
     </div>
