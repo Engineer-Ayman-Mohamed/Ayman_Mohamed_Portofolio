@@ -1,0 +1,315 @@
+/* perfect-ui · <design_plan> v2.5.0
+ * Dark-Lime Gradient-ASCII Background + Brighter Light-Lime Content & Blurry Glass Modals
+ */
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-sans: "Schibsted Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-bg: #112109;
+  --color-bg-muted: #172C0C;
+  --color-bg-subtle: #1F3B11;
+  --color-surface-solid: #182E0D;
+  --color-surface-obsidian: #1E3A10;
+  --color-surface-obsidian-soft: #264815;
+  --color-ink: #FAFFF5;
+  --color-ink-muted: #E3F3D7;
+  --color-ink-subtle: #BEE0A6;
+  --color-ink-on-dark: #0B1605;
+  --color-ink-muted-on-dark: #1A2E05;
+  --color-accent: #BEF264;
+  --color-accent-bright: #D9F99D;
+  --color-accent-deep: #A3E635;
+  --color-accent-forest: #4D7C0F;
+  --color-border-hairline: rgba(190, 242, 100, 0.34);
+  --color-border-strong: rgba(217, 249, 157, 0.54);
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-blur-slow: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --dur-quick: 160ms;
+  --dur-standard: 260ms;
+  --dur-slow: 680ms;
+  --dur-blur-enter: 860ms;
+  --dur-dropdown-enter: 480ms;
+  --dur-modal-enter: 620ms;
+
+  --shadow-glass: 0 14px 32px -10px rgba(5, 12, 3, 0.56);
+
+  color-scheme: dark;
+  caret-color: #BEF264;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  scroll-padding-top: 5rem;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: #0B1605;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4D7C0F;
+  border-radius: 9999px;
+  border: 2px solid var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1.5px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.prose-measure {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+/* Sticky Navbar & Active Center Prism Facet (High-opacity frosted glass so underlying text never bleeds through) */
+.frosted-navbar {
+  background: rgba(18, 35, 10, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(190, 242, 100, 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgba(236, 252, 203, 0.28),
+    0 16px 36px -10px rgba(4, 10, 2, 0.68);
+}
+
+.frosted-prism-active {
+  background: rgba(24, 46, 13, 0.94);
+  border: 1px solid rgba(217, 249, 157, 0.56);
+  box-shadow:
+    inset 0 1px 0 0 rgba(236, 252, 203, 0.36),
+    0 28px 64px -12px rgba(4, 10, 2, 0.85);
+}
+
+/* Separate Hero Widgets & Dropdown use real-time backdrop-filter blur */
+.frosted-widget-hero {
+  background: rgba(24, 46, 13, 0.68);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(190, 242, 100, 0.44);
+  box-shadow:
+    inset 0 1px 0 0 rgba(236, 252, 203, 0.30),
+    0 22px 48px -12px rgba(4, 10, 2, 0.65);
+}
+
+.frosted-dropdown {
+  background: rgba(24, 46, 13, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(190, 242, 100, 0.48);
+  box-shadow:
+    inset 0 1px 0 0 rgba(236, 252, 203, 0.30),
+    0 20px 44px -10px rgba(4, 10, 2, 0.72);
+}
+
+/* Translucent Blurry Glass Modal Window (Zero lag because WebGL pauses when open) */
+.frosted-modal-backdrop {
+  background: rgba(18, 36, 9, 0.38);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.frosted-modal-window {
+  background: rgba(24, 46, 13, 0.74);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(190, 242, 100, 0.48);
+  box-shadow:
+    inset 0 1px 0 0 rgba(236, 252, 203, 0.34),
+    0 28px 64px -12px rgba(4, 10, 2, 0.72);
+  contain: layout paint;
+}
+
+/* Section Cards */
+.frosted-widget {
+  background: rgba(24, 46, 13, 0.72);
+  border: 1px solid rgba(190, 242, 100, 0.36);
+  box-shadow:
+    inset 0 1px 0 0 rgba(236, 252, 203, 0.24),
+    var(--shadow-glass);
+  contain: layout paint;
+}
+
+.frosted-widget-lime {
+  background: rgba(34, 64, 18, 0.76);
+  border: 1px solid rgba(217, 249, 157, 0.50);
+  box-shadow:
+    inset 0 1px 0 0 rgba(236, 252, 203, 0.34),
+    var(--shadow-glass);
+  contain: layout paint;
+}
+
+.frosted-widget-obsidian {
+  background: rgba(20, 38, 11, 0.78);
+  border: 1px solid rgba(190, 242, 100, 0.38);
+  box-shadow:
+    inset 0 1px 0 0 rgba(236, 252, 203, 0.26),
+    var(--shadow-glass);
+  contain: layout paint;
+}
+
+.frosted-pill {
+  background: rgba(42, 78, 22, 0.74);
+  border: 1px solid rgba(190, 242, 100, 0.36);
+  box-shadow: inset 0 1px 0 0 rgba(236, 252, 203, 0.22);
+}
+
+.pressable {
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    border-color var(--dur-quick) var(--ease-out),
+    color var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+.state-crossfade {
+  transition:
+    opacity 360ms var(--ease-blur-slow),
+    filter 360ms var(--ease-blur-slow),
+    transform 360ms var(--ease-blur-slow);
+}
+
+.state-crossfade-blur {
+  opacity: 0.55;
+  filter: blur(4px);
+  transform: translateY(2px) scale(0.98);
+}
+
+.dropdown-menu-enter {
+  transform-origin: top right;
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1) translateY(0);
+  transition:
+    opacity var(--dur-dropdown-enter) var(--ease-blur-slow),
+    filter var(--dur-dropdown-enter) var(--ease-blur-slow),
+    transform var(--dur-dropdown-enter) var(--ease-blur-slow);
+
+  @starting-style {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(0.96) translateY(-8px);
+  }
+}
+
+.mobile-menu-enter {
+  transform-origin: top center;
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1) translateY(0);
+  transition:
+    opacity var(--dur-dropdown-enter) var(--ease-blur-slow),
+    filter var(--dur-dropdown-enter) var(--ease-blur-slow),
+    transform var(--dur-dropdown-enter) var(--ease-blur-slow);
+
+  @starting-style {
+    opacity: 0;
+    filter: blur(10px);
+    transform: scale(0.97) translateY(-8px);
+  }
+}
+
+.modal-backdrop-enter {
+  opacity: 1;
+  transition: opacity var(--dur-modal-enter) var(--ease-blur-slow);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.modal-panel {
+  transform-origin: center;
+  opacity: 1;
+  filter: blur(0px);
+  transform: scale(1) translateY(0);
+  transition:
+    opacity var(--dur-modal-enter) var(--ease-blur-slow),
+    filter var(--dur-modal-enter) var(--ease-blur-slow),
+    transform var(--dur-modal-enter) var(--ease-blur-slow);
+
+  @starting-style {
+    opacity: 0;
+    filter: blur(14px);
+    transform: scale(0.95) translateY(16px);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .frosted-pill-interactive:hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface-obsidian-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pressable,
+  .modal-panel,
+  .modal-backdrop-enter,
+  .dropdown-menu-enter,
+  .mobile-menu-enter,
+  .state-crossfade {
+    transition-property: background-color, border-color, color, opacity !important;
+    transition-duration: 180ms !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
