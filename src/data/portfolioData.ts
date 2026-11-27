@@ -76,7 +76,7 @@ export interface CertificationItem {
 export const PROFILE_DATA = {
   name: 'Ayman Mohamed Sharaf Eldin',
   shortName: 'Ayman Sharaf Eldin',
-  rolePrimary: 'Junior Software Engineer',
+  rolePrimary: 'Senior Software Engineer',
   roleSecondary: 'Full-Stack .NET & React/Next.js Engineer',
   location: 'Alexandria, Egypt',
   phone: '01552326055',
@@ -87,7 +87,7 @@ export const PROFILE_DATA = {
   linkedinHandle: 'linkedin.com/in/aymanmohamed363562309',
   githubUrl: 'https://github.com/Engineer-Ayman-Mohamed',
   githubHandle: 'github.com/Engineer-Ayman-Mohamed',
-  availability: 'Available for Junior Software Engineer & Full-Stack .NET / React roles',
+  availability: 'Available for Senior Software Engineer & Full-Stack .NET / React roles',
   summary:
     'Full-Stack Engineer with hands-on experience in .NET (C#, ASP.NET Core, OOP, SOLID Principles) on the back end and React 19 / Next.js on the front end. Skilled in building RESTful APIs, working with SQL databases, and delivering responsive web interfaces. Committed to clean architecture, best practices, and continuous learning.',
   softSkills: [

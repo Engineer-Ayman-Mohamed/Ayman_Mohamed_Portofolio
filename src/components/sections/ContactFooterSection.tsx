@@ -46,7 +46,7 @@ export function ContactFooterSection({ onOpenCvModal }: ContactFooterSectionProp
           <div className="lg:col-span-7">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-3 py-1 font-mono text-xs font-semibold text-accent">
               <span className="h-2 w-2 rounded-full bg-accent" />
-              <span>Available for Junior Software Engineer & .NET / React roles</span>
+              <span>Available for Senior Software Engineer & .NET / React roles</span>
             </div>
 
             <h2
@@ -57,7 +57,7 @@ export function ContactFooterSection({ onOpenCvModal }: ContactFooterSectionProp
             </h2>
 
             <p className="prose-measure mb-5 text-sm sm:text-base text-ink-muted">
-              Reach out directly for Junior Software Engineer, Back-End .NET, or Full-Stack React /
+              Reach out directly for Senior Software Engineer, Back-End .NET, or Full-Stack React /
               Next.js positions in Alexandria, Cairo, or remote.
             </p>
 

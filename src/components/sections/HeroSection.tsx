@@ -22,7 +22,7 @@ interface HeroSectionProps {
 }
 
 const VAPOR_ROLE_PHRASES = [
-  'Junior Software Engineer.',
+  'Senior Software Engineer.',
   'Full-Stack .NET & React/Next.js Engineer.',
   'ASP.NET Core & Clean Architecture Engineer.',
 ];
